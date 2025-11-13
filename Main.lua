@@ -1,5 +1,5 @@
 -- Challe HUB
--- Ultimate Enhanced Script File
+-- Ultimate Enhanced Script File (FIXED VERSION)
 
 local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
 
@@ -333,19 +333,27 @@ EmoteTab:CreateParagraph({
 EmoteTab:CreateButton({
    Name = "Load All Dances",
    Callback = function()
-      pcall(function()
+      local success, err = pcall(function()
          loadstring(game:HttpGet("https://raw.githubusercontent.com/taldodisman-a11y/Challe-hub-v.1/main/main.lua"))()
       end)
-      Rayfield:Notify({
-         Title = "Dances Loaded",
-         Content = "Alla danser har laddats!",
-         Duration = 3,
-         Image = 4483362458,
-      })
+      
+      if success then
+         Rayfield:Notify({
+            Title = "Dances Loaded",
+            Content = "Alla danser har laddats!",
+            Duration = 3,
+            Image = 4483362458,
+         })
+      else
+         Rayfield:Notify({
+            Title = "Error",
+            Content = "Kunde inte ladda danser. Kontrollera anslutningen.",
+            Duration = 3,
+            Image = 4483362458,
+         })
+      end
    end,
-})anslutning."
-   })
-end
+})
 
 EmoteTab:CreateButton({
    Name = "Stop All Animations",
